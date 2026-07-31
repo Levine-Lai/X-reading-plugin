@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>X Readwise 设置</title>
+    <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="workbench">
+      <header class="workbench__header">
+        <div>
+          <p class="brand">X Readwise</p>
+          <h1>把解释方式调成你自己的。</h1>
+          <p class="lede">设置 API、模型和输出框架。保存后，已经打开的 X 页面会立即使用新配置。</p>
+        </div>
+        <a id="provider-console-link" class="docs-link" href="https://platform.deepseek.com/" target="_blank" rel="noreferrer">
+          打开 DeepSeek 开放平台
+        </a>
+      </header>
+
+      <form id="settings-form" novalidate>
+        <section class="work-section" aria-labelledby="api-heading">
+          <div class="work-section__intro">
+            <h2 id="api-heading">连接 API</h2>
+            <p>文字帖子可使用 DeepSeek；需要理解配图时切换到 Qwen。</p>
+          </div>
+
+          <div class="fields">
+            <div class="field field--wide">
+              <label for="provider">当前服务商</label>
+              <select id="provider" name="provider" aria-describedby="provider-help">
+                <option value="deepseek">DeepSeek · 纯文本</option>
+                <option value="qwen">Qwen · 文字与图片</option>
+              </select>
+              <p class="helper" id="provider-help">切换不会清除另一家服务商的设置。</p>
+            </div>
+
+            <div id="deepseek-settings" class="provider-panel field--wide" data-provider-panel="deepseek">
+              <div class="provider-panel__header">
+                <strong>DeepSeek</strong>
+                <span>纯文本</span>
+              </div>
+
+              <div class="fields">
+                <div class="field field--wide">
+                  <label for="api-key">DeepSeek API Key</label>
+                  <div class="input-with-action">
+                    <input id="api-key" name="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…">
+                    <button id="toggle-key" class="field-action" type="button" aria-label="显示 DeepSeek API Key">显示</button>
+                  </div>
+                  <p class="helper" id="api-key-help">仅保存在浏览器的扩展本地存储中。</p>
+                </div>
+
+                <div class="field">
+                  <label for="api-base">API 基础地址</label>
+                  <input id="api-base" name="apiBase" type="url" inputmode="url" spellcheck="false" aria-describedby="api-base-help">
+                  <p class="helper" id="api-base-help">默认：https://api.deepseek.com</p>
+                </div>
+
+                <div class="field">
+                  <label for="model">模型</label>
+                  <input id="model" name="model" type="text" spellcheck="false" aria-describedby="model-help">
+                  <p class="helper" id="model-help">默认 deepseek-v4-flash，关闭深度思考。</p>
+                </div>
+              </div>
+            </div>
+
+            <div id="qwen-settings" class="provider-panel field--wide" data-provider-panel="qwen" hidden>
+              <div class="provider-panel__header">
+                <strong>Qwen</strong>
+                <span>视觉理解</span>
+              </div>
+
+              <div class="fields">
+                <div class="field field--wide">
+                  <label for="qwen-api-key">Qwen API Key</label>
+                  <div class="input-with-action">
+                    <input id="qwen-api-key" name="qwenApiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…">
+                    <button id="toggle-qwen-key" class="field-action" type="button" aria-label="显示 Qwen API Key">显示</button>
+                  </div>
+                  <p class="helper" id="qwen-api-key-help">从阿里云百炼创建；与 DeepSeek 密钥分别保存。</p>
+                </div>
+
+                <div class="field">
+                  <label for="qwen-api-base">API 基础地址</label>
+                  <input id="qwen-api-base" name="qwenApiBase" type="url" inputmode="url" spellcheck="false" aria-describedby="qwen-api-base-help">
+                  <p class="helper" id="qwen-api-base-help">默认公共地址可用；也可粘贴百炼控制台显示的 API Host。</p>
+                </div>
+
+                <div class="field">
+                  <label for="qwen-model">视觉模型</label>
+                  <input id="qwen-model" name="qwenModel" type="text" spellcheck="false" aria-describedby="qwen-model-help">
+                  <p class="helper" id="qwen-model-help">默认 qwen3-vl-flash，适合高频图片阅读。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="work-section" aria-labelledby="output-heading">
+          <div class="work-section__intro">
+            <h2 id="output-heading">解释偏好</h2>
+            <p>这些选项会替换提示词中的 <code>{{language}}</code> 和 <code>{{depth}}</code>。</p>
+          </div>
+
+          <div class="fields">
+            <div class="field">
+              <label for="language">输出语言</label>
+              <select id="language" name="language">
+                <option value="简体中文">简体中文</option>
+                <option value="繁体中文">繁体中文</option>
+                <option value="中英双语">中英双语</option>
+                <option value="English">English</option>
+              </select>
+              <p class="helper">关键词可保留英文原文。</p>
+            </div>
+
+            <div class="field">
+              <label for="depth">解释深度</label>
+              <select id="depth" name="depth">
+                <option value="简短：只解释大意和必要词汇">简短</option>
+                <option value="均衡：解释含义、语气和必要背景">均衡</option>
+                <option value="深入：补充文化语境、修辞、立场和表达方式">深入</option>
+              </select>
+              <p class="helper">越深入，响应时间和 token 消耗通常越高。</p>
+            </div>
+
+            <div class="field">
+              <label for="max-output-tokens">最大输出 tokens</label>
+              <input id="max-output-tokens" name="maxOutputTokens" type="number" min="300" max="4000" step="100" inputmode="numeric">
+              <p class="helper">默认 700；想要更短可设为 400–600，硬限制为 300–4000。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="work-section work-section--prompt" aria-labelledby="prompt-heading">
+          <div class="work-section__intro">
+            <h2 id="prompt-heading">提示词模板</h2>
+            <p>修改标题、顺序、语气和输出重点。帖子正文始终作为独立的待分析文本发送。</p>
+          </div>
+
+          <div class="field field--wide">
+            <label for="prompt-template">Developer instructions</label>
+            <textarea id="prompt-template" name="promptTemplate" rows="22" spellcheck="false" aria-describedby="prompt-help"></textarea>
+            <p class="helper" id="prompt-help">可用变量：<code>{{language}}</code>、<code>{{depth}}</code>。正文不在模板内，避免帖子内容冒充指令。</p>
+          </div>
+        </section>
+
+        <div class="action-bar">
+          <p id="save-status" class="save-status" role="status" aria-live="polite">尚未保存本次修改。</p>
+          <div class="action-bar__buttons">
+            <button id="reset-prompt" class="button button--quiet" type="button">恢复默认提示词</button>
+            <button id="test-api" class="button button--secondary" type="button">测试连接</button>
+            <button id="save-settings" class="button button--primary" type="submit">保存设置</button>
+          </div>
+        </div>
+      </form>
+
+      <footer>
+        <p>个人原型提示：浏览器扩展中的密钥可被本机用户查看。公开发布前，建议改用你自己的后端代理。</p>
+      </footer>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

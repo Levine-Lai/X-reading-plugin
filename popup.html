@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>X Readwise</title>
+    <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="popup__header">
+        <div>
+          <p class="brand">X Readwise</p>
+          <h1>读懂，不只是翻译。</h1>
+        </div>
+        <span class="signal" aria-hidden="true"></span>
+      </header>
+
+      <section class="control">
+        <div class="control__copy">
+          <label for="enabled">在 X 上启用</label>
+          <p>为每条带正文的帖子添加“读懂这条”。</p>
+        </div>
+        <input id="enabled" class="switch" type="checkbox" role="switch">
+      </section>
+
+      <section class="status">
+        <div class="status__summary" role="status" aria-live="polite">
+          <span id="status-dot" class="status__dot" aria-hidden="true"></span>
+          <div>
+            <strong id="status-title">正在读取设置</strong>
+            <p id="status-copy">请稍候。</p>
+          </div>
+        </div>
+
+        <div class="quick-model" aria-labelledby="quick-model-title">
+          <div class="quick-model__heading">
+            <strong id="quick-model-title">快速切换模型</strong>
+            <span>应用后立即生效</span>
+          </div>
+
+          <div class="provider-picker" role="group" aria-label="选择 API 服务商">
+            <button class="provider-picker__option" type="button" data-provider="deepseek" aria-pressed="false">
+              DeepSeek
+            </button>
+            <button class="provider-picker__option" type="button" data-provider="qwen" aria-pressed="false">
+              Qwen
+            </button>
+          </div>
+
+          <label class="quick-model__label" for="quick-model">模型</label>
+          <div class="quick-model__row">
+            <select id="quick-model" aria-describedby="model-feedback"></select>
+            <button id="apply-model" class="apply-model" type="button">
+              <span>应用</span>
+            </button>
+          </div>
+          <p id="model-feedback" class="quick-model__feedback" role="status" aria-live="polite">
+            下一次解析会使用这里选择的模型。
+          </p>
+        </div>
+      </section>
+
+      <button id="open-options" class="primary" type="button">
+        <span>API 与提示词设置</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <path d="m9 18 6-6-6-6"></path>
+        </svg>
+      </button>
+
+      <p class="privacy">只有点击后，帖子内容才会发送给当前服务商；选择 Qwen 时会一并发送可见配图内容。</p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
